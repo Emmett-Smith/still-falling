@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Still falling</title>
+<meta name="description" content="Two satellites crashed in 2009. Watch the crash, follow all 2,352 real pieces for 17 years, and see when each was forecast to fall.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<section id="stage">
+  <canvas id="gl" aria-label="3D view of Earth and the objects orbiting it. Drag to turn, scroll to zoom."></canvas>
+  <div id="tags" aria-hidden="true"></div>
+  <header>
+    <h1>Still falling</h1>
+    <p>In 2009 two satellites hit each other. The pieces have been coming down ever since, and it can be forecast.</p>
+    <nav aria-label="Views">
+      <button data-go="crash">The crash</button>
+      <button data-go="years">17 years of wreckage</button>
+      <button data-go="now">Close calls today</button>
+    </nav>
+  </header>
+  <p id="line" role="status"></p>
+  <aside id="panel"></aside>
+  <div id="deck">
+    <button id="play" class="main">Pause</button>
+    <div id="date"></div>
+    <div id="speed" class="seg" role="group" aria-label="Speed"></div>
+    <canvas id="threads" tabindex="0" role="slider" aria-label="Date" aria-valuemin="2009" aria-valuemax="2027"></canvas>
+  </div>
+</section>
+<main>
+  <section>
+    <h2>The forecast, put to the test</h2>
+    <p>I took only what was public on 1 February 2011, two years after the crash, and forecast when each of 1,699 pieces would fall. Then I checked against what happened through 26 December 2026. I scored it once, with the rules written down first.</p>
+    <div id="table"></div>
+    <p>Most of the miss is the Sun. A strong Sun warms the upper air, which swells and drags pieces down sooner. NOAA's forecast from December 2010 was good for the next few years but stopped in 2019, so I repeated the same cycle. The real one was stronger.</p>
+    <p class="note">With the Sun as it really turned out, the count is 1,138 forecast and 1,137 real. A match that close is partly luck: 25 pieces were wrongly called down and 24 wrongly called up.</p>
+  </section>
+  <section>
+    <h2>What falls next</h2>
+    <p id="nextp"></p>
+    <div id="next"></div>
+    <p class="note">Forecast made 26 December 2026 with NOAA's current Sun forecast. Started from January 2022 and given the real Sun, the same recipe was right about 98% of this wreck's pieces, with a typical miss of about a month. Its drag correction (20%) was set on the practice wreck.</p>
+  </section>
+  <section>
+    <h2>How it works</h2>
+    <ol>
+      <li><b>Where things are.</b> The standard orbit model used for public tracking data, rewritten from its published equations. It matches the official test set to within 4 mm.</li>
+      <li><b>How hard each piece is dragged.</b> A light flake falls faster than a dense lump. Two years of each piece's shrinking orbit tell which it is.</li>
+      <li><b>How thick the air is.</b> A 1971 model of the upper atmosphere: sunlight sets the temperature, and each gas settles by its own weight.</li>
+      <li><b>When it falls.</b> Follow the orbit down, lap by lap, until the air wins.</li>
+      <li><b>Close calls.</b> Every one of 30,102 tracked objects, checked against every working satellite, right here in your browser.</li>
+    </ol>
+  </section>
+  <section>
+    <h2>What to be careful about</h2>
+    <ul>
+      <li>I set one correction (10% more drag) and kept one default by practicing on a different wreck, a Chinese missile test from 2007. That practice used how things fell through 2026, so the method has seen how thick the air really was. It had not seen these pieces.</li>
+      <li>Public orbits are good to about a kilometre. They put the two satellites 698 m apart at the moment they hit. I moved one by that much so they meet. A close call here is not a collision warning.</li>
+      <li>The burst uses each piece's first public orbit, traced back to the crash. The speeds are estimates.</li>
+      <li>When years pass in seconds, pieces are slowed along their orbits so you can see them. After a piece's last public orbit, its path down is drawn in.</li>
+      <li>Only pieces big enough to track are here, about 10 cm and up.</li>
+    </ul>
+    <p class="note">Orbits: <a href="https://celestrak.org">CelesTrak</a>, with older copies from the <a href="https://web.archive.org">Internet Archive</a>. Sunlight: <a href="https://www.swpc.noaa.gov">NOAA</a>. Earth: NASA. The crash: <a href="https://celestrak.org/publications/AMOS/2009/AMOS-2009.pdf">Kelso, 2009</a>. <a href="https://github.com/Emmett-Smith/still-falling">Code and full method</a>. Built with AI assistance.</p>
+  </section>
+</main>
+<script src="three.js"></script><script src="engine.js"></script><script src="engine-api.js"></script><script src="workers.js"></script><script src="wreck.js"></script><script src="now.js"></script><script src="earth.js"></script><script src="data.js"></script><script src="scene.js"></script><script src="charts.js"></script><script src="app.js"></script>
+</body>
+</html>
