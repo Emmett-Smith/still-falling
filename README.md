@@ -60,7 +60,9 @@ The same C runs in the page, compiled to 47 KB of WebAssembly. Move the Sun slid
 ## Checks
 
 - **The crash.** The last public orbits put the two satellites 698 m apart at 16:55:59.80 UTC. A [2013 paper](https://nssa.com.au/12assc/12assc-proceedings-web.pdf) got 698.72 m with the same model.
-- **Close calls.** Against CelesTrak's published list, on the 40 passes where both used the same orbit files: all found, typically 0.5 m and 0.3 milliseconds apart. A slow brute-force check of 1,500 objects also found nothing missed.
+- **Close calls.** CelesTrak published a fresh list the same evening, from the same orbit files. Over one day it has 21,049 passes faster than 0.2 km/s between objects I also had. All 21,049 were found, typically within 0.2 m and 0.3 milliseconds. Of 326 slower ones, 98.8% were found.
+- **Extra passes.** I also find 11,412 passes that aren't on that list. All but 14 are between satellites of the same fleet, mostly Starlink. The list seems to leave many of those out. I haven't explained the 14.
+- **Brute force.** A slow check of 1,500 objects found nothing the search missed.
 - **The browser** repeats the scored run exactly. Run `node tests/test.js`.
 
 ## What to be careful about

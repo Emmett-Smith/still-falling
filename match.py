@@ -5,7 +5,7 @@ d0, days = float(sys.argv[1]), float(sys.argv[2]); jd, jf = jd_of(dt.datetime(20
 R = np.load(f'build/passes_{sys.argv[1]}.npy')
 print('mine by speed', np.histogram(R['kms'], [0, .01, .05, .2, 1, 5, 20])[0])
 S = []; miss_obj = 0
-for r in csv.DictReader(open('data/raw/now/sort-minRange.csv')):
+for r in csv.DictReader(open(sys.argv[3] if len(sys.argv) > 3 else 'data/raw/now/sort-minRange.csv')):
     j = jd_of(dt.datetime.fromisoformat(r['TCA'])); t = (j[0]-jd+j[1]-jf-d0)*86400
     if not 0 <= t < days*86400: continue
     a, b = int(r['NORAD_CAT_ID_1']), int(r['NORAD_CAT_ID_2'])
@@ -16,6 +16,7 @@ S = np.array(S); print('published', len(S), 'objects I lack', miss_obj, 'same el
 D = {}
 for k, r in enumerate(R): D.setdefault((min(r['a'], r['b']), max(r['a'], r['b'])), []).append(k)
 def look(S, tag):
+    if not len(S): print(tag, 0); return set(), []
     hit, dt_, dr = 0, [], []; lost = []; used = set()
     for s in S:
         c = D.get((int(s[0]), int(s[1])), []); c = [k for k in c if abs(R['t'][k]-s[2]) < 30]
@@ -37,3 +38,7 @@ for s in S: P.setdefault((int(s[0]), int(s[1])), []).append(s[2])
 ex = [r for r in R[m] if not any(abs(t-r['t']) < 30 for t in P.get((min(r['a'], r['b']), max(r['a'], r['b'])), []))]
 print('my fast passes between vetted objects', m.sum(), 'not published', len(ex)); 
 for r in ex[:12]: print('  extra', nm[r['a']], act[r['a']], '/', nm[r['b']], act[r['b']], r['t'], r['km'], r['kms'])
+fam = lambda k: str(nm[k]).split('-')[0].split(' ')[0]
+from collections import Counter
+print('extras by family', Counter(tuple(sorted((fam(r['a']), fam(r['b'])))) for r in ex).most_common(8)); same = [r for r in ex if fam(r['a']) == fam(r['b'])]; print('extras within one fleet', len(same), 'other', len(ex)-len(same))
+print('published within Starlink', sum(fam(int(s[0])) == fam(int(s[1])) == 'STARLINK' for s in S))
